@@ -1,0 +1,123 @@
+@if (label(); as labelText) {
+  <label class="ecw-input__label" [for]="inputId()">{{ labelText }}</label>
+}
+
+<div class="ecw-input__row">
+  <div class="ecw-input__field">
+    <!-- leading: search / country code -->
+    @if (showSearch()) {
+      <ecw-icon class="ecw-input__icon" name="search" />
+    }
+    @if (showCountryCode()) {
+      <span class="ecw-input__country">
+        <span class="ecw-input__country-code">{{ countryCode() }}</span>
+        <ecw-icon class="ecw-input__icon" name="keyboard_arrow_down" />
+      </span>
+    }
+
+    <!-- multi-select chips -->
+    @if (multiSelect() && (chips().length || chipOverflow() > 0)) {
+      <span class="ecw-input__chips">
+        @for (chip of chips(); track $index) {
+          <span class="ecw-input__chip">{{ chip }}</span>
+        }
+        @if (chipOverflow() > 0) {
+          <span class="ecw-input__chip">+{{ chipOverflow() }}</span>
+        }
+      </span>
+    }
+
+    <!-- the native input -->
+    <input
+      #field
+      class="ecw-input__control"
+      type="text"
+      [id]="inputId()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [attr.name]="name() ?? null"
+      [attr.aria-label]="ariaLabel() ?? (label() ? null : placeholder())"
+      (input)="onInput($event)"
+    />
+
+    <!-- trailing region -->
+    <span class="ecw-input__trailing">
+      @if (showInlineError()) {
+        <span
+          class="ecw-input__error"
+          role="button"
+          tabindex="0"
+          aria-label="Show error"
+          [attr.aria-describedby]="errorTipId()"
+        >
+          <ecw-icon class="ecw-input__icon ecw-input__icon--error" name="warning" />
+          <ecw-tooltip
+            class="ecw-input__error-tip"
+            [id]="errorTipId()"
+            position="top-right"
+          >
+            {{ errorMessage() }}
+          </ecw-tooltip>
+        </span>
+      }
+      @if (showClock()) {
+        <ecw-icon class="ecw-input__icon" name="schedule" />
+      }
+      @if (showCalendar()) {
+        <ecw-icon class="ecw-input__icon" name="calendar_month" />
+      }
+      @if (showFavorite()) {
+        <ecw-icon class="ecw-input__icon" name="star" />
+      }
+      @if (showFilter()) {
+        <ecw-icon class="ecw-input__icon" name="filter_alt" />
+      }
+      @if (showDialpad()) {
+        <ecw-icon class="ecw-input__icon" name="dialpad" />
+      }
+      @if (showReferral()) {
+        <ecw-icon class="ecw-input__icon" name="forward" />
+      }
+      @if (showIcon()) {
+        <ecw-icon class="ecw-input__icon" [name]="icon()" [source]="iconSource()" />
+      }
+      @if (assignToSelf()) {
+        <button
+          type="button"
+          class="ecw-input__me"
+          [disabled]="disabled()"
+          (click)="assignSelf.emit()"
+        >
+          Me
+        </button>
+      }
+      @if (showLookup()) {
+        <ecw-icon class="ecw-input__icon" name="more_horiz" />
+      }
+      @if (clearable() && value()) {
+        <button
+          type="button"
+          class="ecw-input__clear"
+          aria-label="Clear"
+          (click)="onClear(field)"
+        >
+          <ecw-icon class="ecw-input__icon" name="close" />
+        </button>
+      }
+      @if (showChevron()) {
+        <ecw-icon class="ecw-input__icon" name="keyboard_arrow_down" />
+      }
+    </span>
+  </div>
+
+  @if (showTrailingButton()) {
+    <ecw-button
+      class="ecw-input__button"
+      variant="secondary"
+      (ecwClick)="trailingButtonClick.emit()"
+    >
+      {{ trailingButtonLabel() }}
+    </ecw-button>
+  }
+</div>

@@ -1,0 +1,240 @@
+// =============================================================================
+// <ecw-input> — Figma `InputField` (PE-256861)
+//
+// COLOURS ARE RAW HEX. The design team has not yet published `--ecw-input-*`
+// component tokens (the Figma node exposes colours as raw hex, not variables),
+// so the palette below is hard-coded from Figma per that gap. Spacing, radius,
+// size and typography still reference the shared token layers. Swap the hex for
+// `--ecw-input-*` aliases once those tokens land.
+// =============================================================================
+
+:host {
+  box-sizing: border-box;
+  display: block;
+  padding: var(--ecw-padding-x-small);
+  border-radius: var(--ecw-radius-medium);
+}
+
+// Horizontal: label sits inline before the field row.
+:host([data-orientation='horizontal']) {
+  display: flex;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+}
+:host([data-orientation='horizontal']) .ecw-input__label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+:host([data-orientation='horizontal']) .ecw-input__row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// Hover surface (Figma "Hover" effect) — suppressed while disabled.
+:host(:not([data-disabled])):hover {
+  background: #fbf3e6;
+}
+
+.ecw-input__label {
+  display: block;
+  margin-bottom: var(--ecw-space-x-small);
+  color: #4b586b;
+  font-family: var(--ecw-typography-label-small-font-family);
+  font-size: var(--ecw-typography-label-small-font-size);
+  font-weight: var(--ecw-typography-label-small-font-weight);
+  line-height: var(--ecw-typography-label-small-line-height);
+  letter-spacing: var(--ecw-typography-label-small-letter-spacing);
+}
+
+.ecw-input__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+}
+
+.ecw-input__field {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+  min-height: var(--ecw-size-small);
+  padding: var(--ecw-padding-x-small) 0;
+  border-bottom: var(--ecw-stroke-width-1) solid #ebebeb;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+:host(:not([data-disabled])):hover .ecw-input__field {
+  border-bottom-color: #e1e1e1;
+}
+// Focus treatment (a11y addition — Figma has no focus variant).
+.ecw-input__field:focus-within {
+  border-bottom-color: var(--ecw-color-teal-700);
+}
+:host([data-disabled]) .ecw-input__field {
+  background: #f7f7f7;
+  border-bottom-color: #ebebeb;
+}
+
+// ----- native input -----
+.ecw-input__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: #000000;
+  font-family: var(--ecw-typography-label-small-font-family);
+  font-size: var(--ecw-typography-label-small-font-size);
+  font-weight: var(--ecw-typography-label-small-font-weight);
+  line-height: var(--ecw-typography-label-small-line-height);
+  letter-spacing: var(--ecw-typography-label-small-letter-spacing);
+}
+.ecw-input__control::placeholder {
+  color: #4b586b;
+  opacity: 1;
+}
+.ecw-input__control:disabled {
+  color: #717171;
+  cursor: not-allowed;
+  -webkit-text-fill-color: #717171; // keep the greyed text on iOS Safari
+}
+
+// ----- icons -----
+.ecw-input__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: #4b586b;
+}
+.ecw-input__icon--error {
+  color: #d82727;
+}
+:host([data-disabled]) .ecw-input__icon {
+  color: #bcbcbc;
+}
+
+// ----- leading country code -----
+.ecw-input__country {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+  padding: 0 var(--ecw-padding-x-small);
+}
+.ecw-input__country-code {
+  color: #000000;
+  font-family: var(--ecw-typography-label-small-font-family);
+  font-size: var(--ecw-typography-label-small-font-size);
+  line-height: var(--ecw-typography-label-small-line-height);
+}
+
+// ----- multi-select chips -----
+.ecw-input__chips {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+  overflow: hidden;
+}
+.ecw-input__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f7f7f7;
+  color: #4b4b4b;
+  white-space: nowrap;
+  font-family: var(--ecw-typography-label-small-font-family);
+  font-size: var(--ecw-typography-label-small-font-size);
+  line-height: var(--ecw-typography-label-small-line-height);
+}
+
+// ----- trailing region -----
+.ecw-input__trailing {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ecw-space-x-small);
+}
+
+// ----- "assign to self" chip -----
+.ecw-input__me {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: var(--ecw-radius-medium);
+  background: transparent;
+  color: #4b586b;
+  cursor: pointer;
+  font-family: var(--ecw-typography-label-small-font-family);
+  font-size: var(--ecw-typography-label-small-font-size);
+  font-weight: 600;
+  line-height: var(--ecw-typography-label-small-line-height);
+}
+.ecw-input__me:hover:not(:disabled) {
+  background: #f7e7ce;
+}
+.ecw-input__me:disabled {
+  color: #bcbcbc;
+  cursor: not-allowed;
+}
+
+// ----- clear button -----
+.ecw-input__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ecw-input__me:focus-visible,
+.ecw-input__clear:focus-visible,
+.ecw-input__error:focus-visible {
+  outline: 2px solid var(--ecw-color-teal-700);
+  outline-offset: 1px;
+  border-radius: var(--ecw-radius-small);
+}
+
+// ----- trailing button -----
+.ecw-input__button {
+  flex: 0 0 auto;
+}
+
+// ----- inline error tooltip -----
+.ecw-input__error {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.ecw-input__error-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: -8px;
+  z-index: 10;
+  // Absolute positioning would otherwise shrink the bubble to min-content and
+  // break the text one word per line; size it to its content instead.
+  width: max-content;
+  max-width: 240px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.ecw-input__error:hover .ecw-input__error-tip,
+.ecw-input__error:focus .ecw-input__error-tip,
+.ecw-input__error:focus-within .ecw-input__error-tip {
+  visibility: visible;
+  opacity: 1;
+}

@@ -1,0 +1,105 @@
+import { Meta, Canvas, Controls, ArgTypes, Primary } from '@storybook/addon-docs/blocks';
+import * as InputStories from './input.stories';
+
+<Meta of={InputStories} />
+
+# Input
+
+The design-system input field (`<ecw-input>`) — a faithful build of the Figma
+`InputField` mega-component (Jira PE-256861). A bottom-bordered field with an
+optional label, a real native `<input>`, an optional leading slot (search icon
+and/or country code), and a trailing region of opt-in affordances, plus an
+optional trailing button.
+
+<Primary />
+
+---
+
+## Usage
+
+```ts
+import { EcwInputComponent } from '@ecw/design-system';
+
+@Component({
+  imports: [EcwInputComponent],
+  template: `
+    <ecw-input
+      label="Search"
+      placeholder="Search patients"
+      [(value)]="query"
+      showSearch
+      clearable
+      showChevron
+    />
+  `,
+})
+export class MyComponent {
+  query = '';
+}
+```
+
+Two-way bind the text with `[(value)]`. The value drives the Figma "Filled"
+state; leave it empty for the "Empty" (placeholder) state.
+
+---
+
+## States & orientation
+
+The Figma variant matrix maps to **real runtime state** rather than static props:
+
+- **Empty vs Filled** is derived from `value` (empty → placeholder, filled → text).
+- **Disable** is the `disabled` input (native — the field leaves the tab order).
+- **Hover** is a real CSS `:hover` (the surface warms to `#fbf3e6`).
+
+`orientation` places the label above (`vertical`, default) or inline before the
+field (`horizontal`).
+
+<Canvas of={InputStories.States} />
+<Canvas of={InputStories.Orientation} />
+
+---
+
+## Slots
+
+Every leading and trailing affordance from Figma is an opt-in boolean input —
+`showSearch`, `showCountryCode`, `showChevron`, `showCalendar`, `showClock`,
+`showFavorite`, `showFilter`, `showDialpad`, `showReferral`, `showLookup`,
+`showIcon` (+ `icon`), `assignToSelf`, `multiSelect` (+ `chips` / `chipOverflow`),
+`showInlineError` (+ `errorMessage`), `clearable`, and `showTrailingButton`
+(+ `trailingButtonLabel`). Icons render via `<ecw-icon>`, the trailing button via
+`<ecw-button>`, and the inline-error tip via `<ecw-tooltip>`.
+
+<Canvas of={InputStories.Slots} />
+<Canvas of={InputStories.CountryCode} />
+<Canvas of={InputStories.MultiSelect} />
+<Canvas of={InputStories.InlineError} />
+<Canvas of={InputStories.TrailingButton} />
+
+---
+
+## Tokens
+
+> **Note:** the Figma `InputField` exposes its colours as **raw hex**, not
+> variables — the design team has not yet published `--ecw-input-*` component
+> tokens. The colours in this component are therefore hard-coded from Figma per
+> that gap; spacing, radius, size and typography still reference the shared token
+> layers. Swap the hex for `--ecw-input-*` aliases once those tokens land.
+
+---
+
+## Accessibility
+
+- The label is a real `<label for>` tied to the input `id`; when no visible label
+  is set, the placeholder is used as the `aria-label` (override with `ariaLabel`).
+- The clear button, "assign to self" chip and inline-error trigger are real,
+  keyboard-focusable controls with labels and a focus-visible ring (an a11y
+  addition — Figma defines no focus state).
+- The inline-error trigger references its tooltip via `aria-describedby`.
+
+---
+
+## API
+
+<Controls of={InputStories.Playground} />
+
+<ArgTypes of={InputStories.Playground} />
