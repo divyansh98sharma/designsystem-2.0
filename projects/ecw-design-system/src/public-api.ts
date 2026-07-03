@@ -27,3 +27,7 @@ export { EcwRadioComponent } from './lib/radio/radio.component';
 /* Tooltip (PE-256840) */
 export { EcwTooltipComponent } from './lib/tooltip/tooltip.component';
 export type { EcwTooltipPosition } from './lib/tooltip/tooltip.component';
+
+/* Input (PE-256861) */
+export { EcwInputComponent } from './lib/input/input.component';
+export type { EcwInputOrientation } from './lib/input/input.component';
